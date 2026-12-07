@@ -14,6 +14,10 @@ npm test         # 25 tests, built-in node:test runner
 Needs Node 18+. **No dependencies, so there is no `npm install` step.**
 The dataset from the brief is included at `data/service-usage.json`. If it is ever missing, `npm start` downloads it once from the URL in the brief. Options: `PORT=4000 npm start`, `DATA_FILE=/path/file.json npm start`.
 
+## Deploy (Vercel)
+
+The same code runs on Vercel with no build step: `public/` is served as static files and each file in `api/` is a serverless function that calls the shared logic in `src/api.js`. Import the repo in Vercel and deploy with the default settings (`vercel.json` already sets the output folder). Locally, `npm start` runs the same API through a plain Node server.
+
 ## What the page shows
 
 - **Needs attention** (top of the page): plain-language flags such as "search is failing more: error rate 3.7%, up from 1.2% (3.0×)". A service that is slow but stable (`reports`, about 940 ms every week) is shown as *Watch*, not as getting worse, because those need different responses.
@@ -82,7 +86,9 @@ Before finishing, I ran the app locally, tried the service and date filters, and
 ```
 src/clean.js      data cleaning, pure functions, no I/O
 src/analyze.js    aggregation, period comparison, flagging
-src/server.js     HTTP API + static files (node:http)
+src/api.js        the API itself: path + query in, status + JSON out (no HTTP details)
+src/server.js     local server: calls src/api.js and serves public/ (node:http)
+api/              Vercel serverless functions: thin wrappers around src/api.js
 public/           the page (index.html, app.js, styles.css)
 scripts/          ensure-data.js (one-time download)
 test/             node:test suites
