@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service health, morning check</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div>
+        <h1>Service health</h1>
+        <p id="period" class="period" aria-live="polite">Loading…</p>
+      </div>
+      <form id="filters" class="filters" autocomplete="off">
+        <label>Service
+          <select id="service" name="service"><option value="">All services</option></select>
+        </label>
+        <label>From <input type="date" id="from" name="from"></label>
+        <label>To <input type="date" id="to" name="to"></label>
+        <button type="button" id="reset" class="plain">Reset</button>
+      </form>
+    </header>
+
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <section aria-labelledby="attention-h" class="attention">
+      <h2 id="attention-h">Needs attention</h2>
+      <ul id="insights" class="insights"></ul>
+    </section>
+
+    <section aria-label="Key numbers" class="kpis" id="kpis"></section>
+
+    <section aria-labelledby="services-h" class="services">
+      <h2 id="services-h">By service</h2>
+      <div class="table-wrap">
+        <table id="services-table">
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col" class="num">Requests</th>
+              <th scope="col" class="num">Error rate</th>
+              <th scope="col" class="num">p95 latency</th>
+              <th scope="col" class="num">Cost</th>
+              <th scope="col">Error rate, daily</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="notes" id="notes">
+      <summary id="notes-summary">Data notes</summary>
+      <div id="notes-body"></div>
+    </details>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
